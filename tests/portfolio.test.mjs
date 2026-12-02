@@ -20,12 +20,15 @@ test('Portfolio additions preserve the exact original public profile and reject 
   assert.equal(sha(baseline), '2a9efd3ac7e7ce294087180099339e1f13708b8a1783ad14be6bae0e70298a18');
   const restored = stripPortfolioAdditions(html, { required: true }).replace(/<!-- T08 ADDITION START -->[\s\S]*?<!-- T08 ADDITION END -->\n?/gu, '');
   assert.equal(restored, baseline);
-  const sections = ['top', 'about', 'experience', 'values', 'works', 'private-space'];
+  const sections = ['top', 'about', 'experience', 'values', 'works', 'history', 'skills', 'private-space'];
   const positions = sections.map(id => html.indexOf('id="' + id + '"'));
   assert.ok(positions.every((pos, i) => pos >= 0 && (!i || pos > positions[i - 1])));
   const hero = html.split('id="top"')[1].split('</section>')[0];
   assert.ok(hero.includes('href="#experience"') && !hero.includes('/portfolio/'));
   assert.ok(html.includes('href="/career/"') && html.includes('href="#works"'));
+  for (const id of ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 'final-a', 'final-b']) {
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
   for (const id of ['gappun', 'meal', 'studio', 'bibi', 'dashboard', 'diary', 'blog']) {
     assert.ok(html.includes('href="/portfolio/' + id + '.html"'), id);
   }

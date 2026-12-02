@@ -529,6 +529,8 @@
 <!-- PORTFOLIO ADDITION START -->
           <li><a href="/career/">활동 기록·이력</a></li>
           <li><a href="#works">작업물</a></li>
+          <li><a href="#history">전체 기록</a></li>
+          <li><a href="#skills">기술 스택</a></li>
 <!-- PORTFOLIO ADDITION END -->
         </ul>
 
@@ -733,7 +735,7 @@
     <section class="container portfolio-preview" id="works" aria-labelledby="works-title">
       <div class="portfolio-preview-heading">
         <h2 id="works-title">앱·웹 작업물</h2>
-        <a class="portfolio-preview-all" href="/portfolio/portfolio.pdf">포트폴리오 PDF 보기</a>
+        <div class="work-shortcuts"><a href="#history">전체 작업 기록 ↓</a><a href="#skills">기술 스택 ↓</a><a href="/portfolio/portfolio.pdf">포트폴리오 PDF 보기</a></div>
       </div>
       <div class="portfolio-preview-grid">
         <a class="portfolio-preview-card" href="/portfolio/gappun.html" aria-label="가뿐 상세보기">
@@ -754,7 +756,7 @@
         <div class="portfolio-related-grid">
         <a class="portfolio-preview-card" href="/portfolio/bibi.html" aria-label="BIBI 상세보기">
           <img src="/portfolio/media/gallery-2ffb01ab9d.webp" alt="BIBI의 인테리어 커뮤니티 화면" width="600" height="375" loading="lazy" />
-          <div><p class="portfolio-preview-kind">팀 웹 서비스 · 백엔드</p><h3>BIBI</h3><p>꿀팁 게시판의 작성자 정보와 답글을 연결한 작업</p><span>상세보기 →</span></div>
+          <div><p class="portfolio-preview-kind">팀 웹 서비스 · 백엔드</p><h3>BIBI</h3><p>꿀팁 게시판에서 댓글을 누가 언제 썼는지 보이도록 고친 작업</p><span>상세보기 →</span></div>
         </a>
         <a class="portfolio-preview-card" href="/portfolio/dashboard.html" aria-label="오늘의 대구 상세보기">
           <img src="/portfolio/media/gallery-e82bf08cbe.webp" alt="오늘의 대구의 기온과 날씨 카드" width="600" height="375" loading="lazy" />
@@ -770,6 +772,332 @@
         </a>
         </div>
       </div>
+    </section>
+<!-- PORTFOLIO ADDITION END -->
+<!-- PORTFOLIO ADDITION START -->
+    <section class="container work-history" id="history" aria-labelledby="history-title">
+      <div class="section-heading">
+        <h2 id="history-title">전체 작업 기록</h2>
+        <p>ALEPH 과제 13개, 방어전 1~22단계, XDR 경보 6종과 팀·개인 작업을 분야별로 모았습니다.</p>
+      </div>
+      <details class="work-group" id="tools-web" open>
+        <summary><span>웹사이트·게임·이미지 편집</span></summary>
+        <p class="work-group-intro">프로필 사이트부터 생존 게임, 한글 카드 편집기, 대구 공공데이터 화면까지.</p>
+        <div class="work-group-body with-image">
+          <ul class="work-records">
+            <li id="t01">
+              <p class="work-record-code">T01</p>
+              <h4>첫 자기소개 사이트</h4>
+              <p>관심사, 보츠와나 봉사, 교육 경험과 일하는 태도를 한 페이지에 정리했습니다. 화면 테마를 바꾸면 다음 방문에도 선택이 남습니다.</p>
+              <div class="work-record-links"><a href="#top">첫 화면</a></div>
+            </li>
+            <li id="t02">
+              <p class="work-record-code">T02</p>
+              <h4>DEV SURVIVOR · 개발자 3대 금기어</h4>
+              <p>개발 현장의 ‘금기어’를 소재로 30초 동안 살아남는 게임입니다. 세 스테이지의 주제와 순서, 개발자 캐릭터의 외형을 정했습니다. AI와 Canvas 화면, 중단 후 재개, 플레이 기록 저장을 구현했습니다.</p>
+              <div class="work-record-links"><a href="https://skt-aleph-project-2-game.vercel.app/">게임 열기</a> · <a href="https://github.com/PeterAhnn/SKT-ALEPH-Project-2-Game/blob/main/docs/SUBMISSION.md">제작 기록</a></div>
+            </li>
+            <li id="t03">
+              <p class="work-record-code">T03</p>
+              <h4>짤·카드 스튜디오</h4>
+              <p>모바일에서 사진과 문구부터 넣고 한글 글꼴과 배치를 바꾸도록 입력 순서를 정했습니다. 정사각·세로·스토리용 출력 이미지 3장을 직접 열어 확인했습니다.</p>
+              <div class="work-record-links"><a href="/portfolio/studio.html">실제 화면과 상세보기</a></div>
+            </li>
+            <li id="t05">
+              <p class="work-record-code">T05</p>
+              <h4>새 대화에서 편집기 작업 이어가기</h4>
+              <p>스튜디오의 템플릿 이름 검색을 새 대화와 새 폴더로 옮겼습니다. 권한 문제로 중단된 기록을 남긴 뒤 다시 실험했고, 인수인계 문서로 검색·결과 없음·검색 지우기까지 이어지는지 확인했습니다.</p>
+              <div class="work-record-links"><a href="https://github.com/PeterAhnn/SKT-ALEPH-Project-5-Handoff/blob/main/README.md">인수인계 실험 기록</a></div>
+            </li>
+            <li id="t04">
+              <p class="work-record-code">T04</p>
+              <h4>오늘의 대구 · 데이터가 늦을 때의 날씨 화면</h4>
+              <p>대구 읍면동별 날씨와 대기질을 한 화면에 모았습니다. 공공 API 이용을 신청하고 지역과 카드 구성을 정했습니다. 새 응답이 늦으면 마지막 정상값과 자료 시각을 보여 줍니다.</p>
+              <div class="work-record-links"><a href="/portfolio/dashboard.html">실제 화면과 상세보기</a></div>
+            </li>
+          </ul>
+          <figure>
+            <img src="/portfolio/media/archive-game.webp" width="900" height="506" loading="lazy" alt="DEV SURVIVOR 스테이지 1에서 일시정지한 실제 게임 화면">
+            <figcaption>DEV SURVIVOR · 스테이지 1을 멈춘 화면</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details class="work-group" id="map-apps">
+        <summary><span>지도·생활 서비스</span></summary>
+        <p class="work-group-intro">같은 지도를 쓰더라도 시설을 찾을 때와 식당 메뉴를 확인할 때 필요한 정보를 다르게 구성했습니다.</p>
+        <div class="work-group-body">
+          <ul class="work-records">
+            <li id="map-toilet">
+              <p class="work-record-code">지도 앱</p>
+              <h4>가뿐</h4>
+              <p>검색창을 위에 띄워 지도 공간을 넓히는 구성을 제안했습니다. 반경과 시설 조건을 조정하면 지도 핀과 목록이 함께 바뀌고, 선택한 시설의 이용 안내까지 볼 수 있습니다.</p>
+              <div class="work-record-links"><a href="/portfolio/gappun.html">가뿐 상세보기</a></div>
+            </li>
+            <li id="map-meal">
+              <p class="work-record-code">추천 웹</p>
+              <h4>뭐 먹지?</h4>
+              <p>음식을 고른 뒤 지도에서 식당별 실제 메뉴·가격·자료 날짜를 확인하는 서비스입니다. Codex로 개발을 진행하고 오류 점검을 요청했습니다. 12월 1일 보고서에서 전국 한 지점 이상 실제 메뉴와 일치한 음식이 242종에서 258종으로 늘었습니다.</p>
+              <div class="work-record-links"><a href="/portfolio/meal.html">메뉴 추천부터 식당까지</a></div>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="work-group" id="accounts">
+        <summary><span>다이어리·계정 기능</span></summary>
+        <p class="work-group-intro">나만의 기록을 쌓고, 이전 기록을 가져오고, 내 계정으로 다시 여는 과정입니다.</p>
+        <div class="work-group-body with-image">
+          <ul class="work-records">
+            <li id="t06">
+              <p class="work-record-code">T06</p>
+              <h4>플랜두씨 다이어리 1 · 계획과 실제 기록</h4>
+              <p>학습·과제를 주제로 골라 계획, 실제로 한 일, 회고를 연결했습니다. 할 일을 다시 열거나 수정해도 지난 기록이 남고, 집계한 숫자에서 원래 기록을 찾아볼 수 있습니다.</p>
+              <div class="work-record-links"><a href="https://github.com/PeterAhnn/SKT-ALEPH-Project-6-Diary/blob/main/docs/SUBMISSION.md">제출 기록</a></div>
+            </li>
+            <li id="t07">
+              <p class="work-record-code">T07</p>
+              <h4>플랜두씨 다이어리 2 · 로그인과 기록 이관</h4>
+              <p>계정별로 기록을 나누고 예전 계획을 이어 쓰도록 두 버전의 데이터를 합치는 방법을 골랐습니다. 5일 관찰에서는 ‘하루 완료한 할 일 수’를 정하고 화면 집계와 손으로 센 결과를 대조했습니다.</p>
+              <div class="work-record-links"><a href="/portfolio/diary.html">이관과 관찰 상세보기</a></div>
+            </li>
+            <li id="t08">
+              <p class="work-record-code">T08</p>
+              <h4>첫 소개 사이트에 패스키 붙이기</h4>
+              <p>기존 소개 사이트 안에 비공개 공간을 두는 방향을 정했습니다. 직접 패스키 두 개를 등록하고 하나를 지운 뒤 남은 키로 다시 로그인했습니다. AI가 구현과 자동 검사를 맡았습니다.</p>
+              <div class="work-record-links"><a href="#private-space">나만의 공간 위치</a></div>
+            </li>
+          </ul>
+          <figure>
+            <img src="/portfolio/media/archive-diary.webp" width="900" height="741" loading="lazy" alt="플랜두씨 다이어리 1의 계획 시간과 실제 기록 집계 화면">
+            <figcaption>다이어리 1 · 예상 시간과 AI 협업 실행시간 집계</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details class="work-group" id="story">
+        <summary><span>서사·글쓰기·활동 기록</span></summary>
+        <p class="work-group-intro">내 경험을 골라 글로 다듬고, 이력과 활동 기록을 갱신하는 도구로 이어 갔습니다.</p>
+        <div class="work-group-body">
+          <ul class="work-records">
+            <li id="t09">
+              <p class="work-record-code">T09</p>
+              <h4>나를 말하는 에이전트</h4>
+              <p>기록에서 다섯 장면을 고르고 문제 해결, 배움 공유, 준비와 마무리라는 세 강점을 정했습니다. AI 초안을 바탕으로 1인칭 문장을 직접 다시 써 자기소개서와 과제별 포트폴리오 뼈대를 만들었습니다.</p>
+            </li>
+            <li id="t11">
+              <p class="work-record-code">T11</p>
+              <h4>장편소설 《다시, 내 이름으로》</h4>
+              <p>내 경험 세 가지를 바탕으로 결말과 구성을 선택했습니다. AI와 장면·대화를 다듬어 12장으로 완성했고, Python으로 분량과 반복 문단을 검사했습니다. 공백을 뺀 완성 원고는 42,823자입니다.</p>
+            </li>
+            <li id="final-a">
+              <p class="work-record-code">마지막 A</p>
+              <h4>활동 기록으로 갱신하는 자기소개 사이트</h4>
+              <p>소개문과 공개할 내용을 선택했습니다. 이력서·자기소개서·경력기술서를 한곳에 두고, 기록을 집계해 새 문단을 제안한 뒤 승인한 내용만 반영하는 도구를 AI와 만들었습니다.</p>
+              <div class="work-record-links"><a href="/career/">활동 기록·이력</a></div>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="work-group" id="research">
+        <summary><span>보안 연구·정책 비교 앱</span></summary>
+        <p class="work-group-intro">논문에서 비교한 기준을 웹에서도 직접 바꿔 볼 수 있게 연결했습니다.</p>
+        <div class="work-group-body with-image">
+          <ul class="work-records">
+            <li id="t10">
+              <p class="work-record-code">T10</p>
+              <h4>첫 논문 · 로그인 요청 제한 기준 비교</h4>
+              <p>정보보안을 주제로 고르고 실험 결과를 보고 결론을 선택했습니다. AI와 합성 입력 24,000건을 28가지 조건으로 비교하고, 다시 실행했을 때 집계 파일이 일치하는지 확인했습니다.</p>
+              <div class="work-record-links"><a href="/career/paper.html">논문 읽기</a></div>
+            </li>
+            <li id="final-b">
+              <p class="work-record-code">마지막 B</p>
+              <h4>논문 결과를 써 보는 정책 비교 앱</h4>
+              <p>조건을 고르면 로그인 제한 기준별 결과가 나란히 보이고 비교 내용을 JSON으로 저장할 수 있습니다. 앱 범위를 정하고 동료가 별도 설명 없이 비교·저장까지 해 보는 과정을 확인했습니다.</p>
+              <div class="work-record-links"><a href="/career/apps/login-policy/">정책 비교 앱 열기</a></div>
+            </li>
+          </ul>
+          <figure>
+            <img src="/portfolio/media/archive-policy.webp" width="900" height="419" loading="lazy" alt="조건을 선택한 뒤 로그인 요청 제한 정책의 결과를 비교하는 화면">
+            <figcaption>정책 비교 앱 · 같은 조건에서 결과 비교</figcaption>
+          </figure>
+        </div>
+      </details>
+      <details class="work-group" id="defense-library">
+        <summary><span>방어전 · BYTE BACK 자료실</span></summary>
+        <p class="work-group-intro">1~12단계. 자료를 누가 열고 바꿀 수 있는지 정하고, 화면과 서버의 판단을 맞춘 과정입니다.</p>
+        <div class="work-group-body">
+          <ul class="work-records">
+            <li id="def-1">
+              <p class="work-record-code">1~5단계</p>
+              <h4>자료 보관부터 소유자 확인까지</h4>
+              <p>① 화면에 포함된 자료를 분리하고 ② 내용을 코드 밖에 보관했습니다. ③ 로그인을 연결하고 ④ 소유자별 읽기 범위를 나눈 뒤 ⑤ 요청이 서버에서 한 번씩 확인되도록 정리했습니다.</p>
+            </li>
+            <li id="def-6">
+              <p class="work-record-code">6~9단계</p>
+              <h4>새 기기와 이상 열람 구분</h4>
+              <p>⑥ 등록 기기 여부와 ⑦ 접속 상황에 따라 추가 확인이 필요한 경우를 구분했습니다. ⑧ 구역·자료별 권한을 나누고 ⑨ 이상 열람을 발견하면 접근 권한 회수를 제안하는 흐름으로 연결했습니다.</p>
+            </li>
+            <li id="def-10">
+              <p class="work-record-code">10~12단계</p>
+              <h4>정책 복구와 결과 대조</h4>
+              <p>⑩ 정책·메모를 건별로 복구하고 ⑪ 승인 기기의 서명과 요청 유효성을 확인했습니다. ⑫ 상황판에 보이는 수치와 서버 결과를 대조했습니다. 제출 기록에서 1~12단계는 각각 100점으로 확인됩니다.</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="work-group" id="defense-agent">
+        <summary><span>방어전 추가 단계 · 보안 에이전트</span></summary>
+        <p class="work-group-intro">13~22단계와 나라찬 PC 관제 화면. 관찰한 상태와 사람이 다음에 판단할 일을 화면에 구분해 담았습니다.</p>
+        <div class="work-group-body">
+          <ul class="work-records">
+            <li id="def-13">
+              <p class="work-record-code">13~16단계</p>
+              <h4>메뉴·접속 상태·사건 화면</h4>
+              <p>⑬ 메뉴와 로그인·기기 상태, ⑭ 업무 앱 접근 결과, ⑮ 접속 기록과 XDR 사건 목록을 연결했습니다. ⑯ 알림과 설정뿐 아니라 결과가 비었을 때와 조회가 실패했을 때의 화면도 정리했습니다.</p>
+            </li>
+            <li id="def-17">
+              <p class="work-record-code">17~20단계</p>
+              <h4>AI 설명을 사건 근거와 연결</h4>
+              <p>⑰ AI를 연결하고 ⑱ 근거를 함께 보여 주는 사건 설명 화면을 만들었습니다. ⑲ 제안한 조치와 서버가 돌려준 처리 상태를 구분해 표시하고 ⑳ 사용 중인 패키지 버전과 취약점 정보를 대조하도록 구성했습니다.</p>
+            </li>
+            <li id="def-21">
+              <p class="work-record-code">21~22단계</p>
+              <h4>처음 보는 사람을 위한 인수인계</h4>
+              <p>㉑ 실행 설명서를 작성하고 ㉒ 다음 사람이 같은 결과를 확인할 수 있도록 인수인계 자료를 묶었습니다. 13~22단계의 제출 원문은 공식 검토를 통과했습니다.</p>
+            </li>
+            <li id="def-pc">
+              <p class="work-record-code">PC 화면 확장</p>
+              <h4>나라찬 PC 관제 대시보드</h4>
+              <p>제공된 수집기가 읽은 PC 상태에 시각·단위·출처와 조회 실패 이유를 붙이고, 최근 수동 조회 10회를 비교하는 화면으로 확장했습니다. 저는 세 화면을 따라 사용하며 이력을 대조했습니다. 별도 재현은 AI가 맡았고 확장판은 제출 당시 강사 확인 대기였습니다.</p>
+            </li>
+            <li id="def-keshev">
+              <p class="work-record-code">별도 구현</p>
+              <h4>나라찬 · 접속과 사건을 보여주는 화면</h4>
+              <p>같은 제공 프로그램에서 13~16단계의 화면을 따로 구성한 버전입니다. 연결이 끊겼다가 돌아올 때의 상태 변화, 키보드 이동, 사건 필터와 오류 안내를 확인했습니다.</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="work-group" id="defense-xdr">
+        <summary><span>XDR · 모의 보안 경보 6종</span></summary>
+        <p class="work-group-intro">교육용 합성 경보에서 판단 근거를 읽고 차단·알림·기록 중 어떤 처리가 맞는지 분류했습니다.</p>
+        <div class="work-group-body">
+          <ul class="work-records">
+            <li id="xdr-1">
+              <p class="work-record-code">XDR 01·02</p>
+              <h4>로그인과 웹 요청</h4>
+              <p>반복 로그인 시도와 웹 주입 의심 요청을 서로 다른 유형으로 분류했습니다. 두 과제 모두 정상 요청을 함께 확인해 경보와 구별했습니다.</p>
+            </li>
+            <li id="xdr-3">
+              <p class="work-record-code">XDR 03·04</p>
+              <h4>공개 취약점 요청과 지속성 경보</h4>
+              <p>알려진 취약점과 관련된 요청, 서비스·예약 작업 등록처럼 시스템에 변화가 남는 이벤트를 따로 살펴봤습니다.</p>
+            </li>
+            <li id="xdr-5">
+              <p class="work-record-code">XDR 05·06</p>
+              <h4>권한 변경과 대용량 전송</h4>
+              <p>권한 상승 의심 경보와 비정상 대용량 전송 경보까지 분류 범위를 넓혔습니다. 6종 모두 과제 채점에서 각각 100점을 받았고, 마지막 로컬 검사에서는 정상 샘플 차단이 0건이었습니다.</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+      <details class="work-group" id="lab-team">
+        <summary><span>팀 서비스·교육 실습</span></summary>
+        <p class="work-group-intro">코드스테이츠의 댓글 API, 경북 SW아카데미의 웹 과제와 MES, SI Bank와 가상머신 실습입니다.</p>
+        <div class="work-group-body">
+          <ul class="work-records">
+            <li id="lab-bibi">
+              <p class="work-record-code">코드스테이츠 · 메인</p>
+              <h4>BIBI · 인테리어 꿀팁 게시판</h4>
+              <p>7인 팀에서 백엔드를 맡았습니다. 댓글과 답글을 볼 때 작성자와 작성·수정 시각이 함께 오도록 서버 응답을 고쳤고, 수정 내용이 팀 코드에 병합됐습니다.</p>
+              <div class="work-record-links"><a href="/portfolio/bibi.html">쉽게 읽는 작업 상세</a></div>
+            </li>
+            <li id="lab-qna">
+              <p class="work-record-code">코드스테이츠 · 프리</p>
+              <h4>렬정가득 · Stack Overflow 클론</h4>
+              <p>프론트엔드 3명, 백엔드 4명이 질문·답변 서비스 일부를 구현했습니다. 제가 맡은 질문·답변 댓글 API는 댓글을 글·작성자와 연결해 저장하고 결과를 돌려줍니다. PR #122로 팀 코드에 병합됐습니다.</p>
+              <div class="work-record-links"><a href="https://github.com/codestates-seb/seb45_pre_034/blob/develop/README.md">팀 소개와 담당 기능</a> · <a href="https://github.com/codestates-seb/seb45_pre_034/pull/122">질문·답변 댓글 PR #122</a></div>
+            </li>
+            <li id="lab-blog">
+              <p class="work-record-code">경북 SW아카데미</p>
+              <h4>AHS’s Blog와 반응형 웹 과제</h4>
+              <p>관심사를 네 개 메뉴로 나눠 개인 홈페이지를 구성하고 Firebase Hosting 주소와 소스를 제출했습니다. Bootstrap 예제도 제 페이지 주제와 메뉴에 맞게 바꿔 보았습니다.</p>
+              <div class="work-record-links"><a href="/portfolio/blog.html">홈페이지와 실습 화면</a></div>
+            </li>
+            <li id="lab-responsive">
+              <p class="work-record-code">경북 SW아카데미</p>
+              <h4>반응형 레이아웃·폼 전송·목록 화면</h4>
+              <p>넓은 화면에서 나란히 보이던 영역을 작은 화면에선 세로로 쌓도록 CSS 미디어 쿼리를 썼습니다. 별도 실습에서는 폼에 입력한 값이 Node.js 서버 응답에 그대로 표시되는 화면을 확인했습니다.</p>
+              <div class="work-record-links"><a href="/portfolio/blog.html">PC·모바일 화면 비교</a></div>
+            </li>
+            <li id="lab-mes">
+              <p class="work-record-code">경북 SW아카데미</p>
+              <h4>MES 시스템 클론 구축</h4>
+              <p>경북SW전문인재양성 1기에서 제조 현장의 업무 흐름을 관리하는 시스템을 클론 구축하는 프로젝트에 참여했습니다. 당시 경험은 소개 페이지에 남겼습니다.</p>
+              <div class="work-record-links"><a href="#experience">당시 경험 기록</a></div>
+            </li>
+            <li id="lab-rest">
+              <p class="work-record-code">Java 기초</p>
+              <h4>REST 응답과 빌드·배포 설정 실습</h4>
+              <p>Spring Boot로 요청에 응답하는 컨트롤러를 만들고 Gradle로 프로젝트를 구성했습니다. 별도 실습 저장소에는 Dockerfile과 GitHub Actions 워크플로를 정리했습니다.</p>
+              <div class="work-record-links"><a href="https://github.com/PeterAhnn/be-todo-app">기본 REST 응답</a> · <a href="https://github.com/PeterAhnn/MyRepository">빌드 설정</a></div>
+            </li>
+            <li id="lab-sibank">
+              <p class="work-record-code">ALEPH · 팀 보안 실습</p>
+              <h4>SI Bank · 웹 서버와 웹 방화벽</h4>
+              <p>팀에서 웹 서버 1과 웹 방화벽(WAF)을 맡았습니다. 격리 시험에서 정상 웹 요청 4건은 통과하고, 정책 차단 3건과 관리 연결 차단 2건은 의도한 대로 처리됐습니다.</p>
+            </li>
+            <li id="lab-vm">
+              <p class="work-record-code">ALEPH · 실습 환경</p>
+              <h4>가상머신 기반 실습</h4>
+              <p>ALEPH에서 가상머신 환경을 사용해 실습에 참여했습니다.</p>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+<!-- PORTFOLIO ADDITION END -->
+<!-- PORTFOLIO ADDITION START -->
+    <section class="container work-skills" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <h2 id="skills-title">기술 스택</h2>
+        <p>프로젝트에서 어떤 일에 썼는지 함께 적었습니다.</p>
+      </div>
+      <dl class="skill-list">
+        <div id="stack-frontend">
+          <dt>웹 화면·모바일</dt>
+          <dd class="skill-names">HTML · CSS · JavaScript · React · TypeScript · Vite · Bootstrap · Capacitor</dd>
+          <dd>지도 앱과 추천 서비스에는 React·TypeScript를, AHS’s Blog에는 Bootstrap을 사용했습니다. 가뿐은 Capacitor로 모바일 앱 환경을 연결했습니다. <a href="/portfolio/gappun.html">작업 보기</a></dd>
+        </div>
+        <div id="stack-visual">
+          <dt>지도·그래픽·공공데이터</dt>
+          <dd class="skill-names">Leaflet · Canvas 2D · 기상청 API · 에어코리아 API</dd>
+          <dd>Leaflet으로 시설·식당 위치를 표시하고, 카드 편집기와 게임은 Canvas로 그렸습니다. 오늘의 대구에서는 날씨·대기질 API 응답을 지역별 카드에 연결했습니다. <a href="/portfolio/dashboard.html">작업 보기</a></dd>
+        </div>
+        <div id="stack-server">
+          <dt>서버·인증</dt>
+          <dd class="skill-names">Java · Spring Boot · JPA · Node.js · WebAuthn · SimpleWebAuthn · crypto.scrypt</dd>
+          <dd>BIBI 댓글은 Java·Spring Boot·JPA로 다뤘습니다. 다이어리는 계정별 서버 세션을, 소개 사이트는 WebAuthn 패스키 등록과 로그인을 사용했습니다. <a href="#t08">작업 보기</a></dd>
+        </div>
+        <div id="stack-stores">
+          <dt>데이터 저장·이관</dt>
+          <dd class="skill-names">MySQL · SQLite · PostgreSQL · Supabase · IndexedDB · localStorage</dd>
+          <dd>팀 게시판은 MySQL, 다이어리는 SQLite와 PostgreSQL을 사용했습니다. 스튜디오는 사진과 템플릿을 IndexedDB에, 첫 웹사이트는 테마 선택을 localStorage에 저장합니다. <a href="/portfolio/diary.html">작업 보기</a></dd>
+        </div>
+        <div id="stack-ops">
+          <dt>배포·협업</dt>
+          <dd class="skill-names">Git · GitHub · GitHub Pages · Vercel · Firebase Hosting · Codex · Gradle · Dockerfile · GitHub Actions</dd>
+          <dd>BIBI 수정은 GitHub PR로 합쳤습니다. Vercel과 GitHub Pages로 웹 작업을, Firebase Hosting으로 블로그를 배포했습니다. Java 실습에는 Gradle·Dockerfile·GitHub Actions 설정을 남겼고 ALEPH에서는 Codex와 개발했습니다. <a href="/portfolio/bibi.html">작업 보기</a></dd>
+        </div>
+        <div id="stack-checks">
+          <dt>검증·재현</dt>
+          <dd class="skill-names">Python · Node.js 테스트 · CSV · JSON · SHA-256 · Markdown</dd>
+          <dd>로그인 정책 연구는 Python으로 조건별 수치를 집계하고 파일 해시로 재실행 결과를 대조했습니다. 인수인계 실험과 기록 갱신 도구에는 고정 검사와 재현 절차를 두었습니다. <a href="/career/paper.html">작업 보기</a></dd>
+        </div>
+        <div id="stack-sec">
+          <dt>보안·시스템 실습</dt>
+          <dd class="skill-names">웹 방화벽(WAF) · 가상머신 · Windows · PowerShell · 합성 XDR 경보</dd>
+          <dd>SI Bank에서는 웹 서버·WAF 경계를 확인했습니다. BYTE BACK의 PC 화면은 Windows·PowerShell 환경의 제공 수집기와 연결했고, XDR은 교육용 합성 경보를 대상으로 검증했습니다. <a href="#xdr-1">작업 보기</a></dd>
+        </div>
+      </dl>
     </section>
 <!-- PORTFOLIO ADDITION END -->
 <!-- T08 ADDITION START -->

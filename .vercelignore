@@ -65,6 +65,9 @@
 !portfolio/studio.html
 !portfolio/media
 /portfolio/media/*
+!portfolio/media/archive-diary.webp
+!portfolio/media/archive-game.webp
+!portfolio/media/archive-policy.webp
 !portfolio/media/bibi-1.webp
 !portfolio/media/blog-1.webp
 !portfolio/media/blog-2.webp

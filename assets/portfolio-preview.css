@@ -36,3 +36,48 @@
   .portfolio-related-grid { grid-template-columns: 1fr; }
   .portfolio-related-grid .portfolio-preview-card { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
 }
+
+.work-shortcuts { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.work-shortcuts a, .work-record-links a, .skill-list a { color: var(--primary); font-weight: 650; text-underline-offset: .2em; }
+.work-shortcuts a { font-size: .93rem; }
+.work-history, .work-skills { padding-block: 46px; word-break: keep-all; overflow-wrap: anywhere; }
+.work-history .section-heading, .work-skills .section-heading { margin-bottom: 20px; }
+.work-group { border-top: 1px solid var(--border); }
+.work-group:last-child { border-bottom: 1px solid var(--border); }
+.work-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 19px 6px; font-size: 1.12rem; font-weight: 720; list-style: none; cursor: pointer; }
+.work-group > summary::-webkit-details-marker { display: none; }
+.work-group > summary::after { content: ""; width: .54em; height: .54em; margin-inline-end: 6px; border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary); transform: rotate(45deg); flex: 0 0 auto; }
+.work-group[open] > summary::after { transform: rotate(225deg); }
+.work-group > summary:hover, .work-group[open] > summary { color: var(--primary); }
+.work-group-intro { color: var(--muted); margin: 0 6px 20px; }
+.work-group-body { padding: 0 6px 24px; }
+.work-group-body.with-image { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: clamp(20px, 5vw, 68px); align-items: start; }
+.work-records { margin: 0; padding: 0; max-width: 82ch; list-style: none; }
+.work-records > li { padding: 14px 0; }
+.work-records > li:first-child { padding-top: 0; }
+.work-records > li + li { border-top: 1px solid var(--border); }
+.work-records h4 { margin: .24rem 0 .35rem; font-size: 1.02rem; line-height: 1.45; }
+.work-records p { margin: 0; line-height: 1.7; }
+.work-records .work-record-code { color: var(--primary); font-weight: 680; font-size: .8rem; }
+.work-record-links { margin-top: .35rem; font-size: .88rem; }
+.work-group figure { margin: 0; }
+.work-group figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+.work-group figcaption { font-size: .84rem; color: var(--muted); margin-top: .5rem; }
+.skill-list { margin: 0; }
+.skill-list > div { display: grid; grid-template-columns: minmax(8rem, .65fr) minmax(0, 1fr) minmax(0, 1.65fr); gap: 20px; align-items: start; padding: 20px 0; border-top: 1px solid var(--border); }
+.skill-list dt { font-weight: 740; }
+.skill-list dd { margin: 0; line-height: 1.72; }
+.skill-list .skill-names { color: var(--primary); font-size: .9rem; font-weight: 650; }
+.skill-list a { font-size: .88rem; white-space: nowrap; }
+.work-history :focus-visible, .work-skills :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (max-width: 920px) and (min-width: 621px) {
+  .header-inner { flex-wrap: wrap; padding-block: 12px; }
+  .header-inner nav, .nav-links { flex-wrap: wrap; gap: 10px 16px; }
+}
+@media (max-width: 760px) {
+  .work-history, .work-skills { padding-block: 32px; }
+  .work-group-body.with-image { grid-template-columns: 1fr; }
+  .work-group-body.with-image figure { grid-row: 1; }
+  .work-group figure img { max-height: 260px; object-fit: contain; background: var(--surface); }
+  .skill-list > div { grid-template-columns: 1fr; gap: 5px; padding-block: 16px; }
+}

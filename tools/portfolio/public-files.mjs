@@ -41,6 +41,18 @@ export const portfolioPublicFiles = [
     "application/pdf"
   ],
   [
+    "media/archive-diary.webp",
+    "image/webp"
+  ],
+  [
+    "media/archive-game.webp",
+    "image/webp"
+  ],
+  [
+    "media/archive-policy.webp",
+    "image/webp"
+  ],
+  [
     "media/bibi-1.webp",
     "image/webp"
   ],

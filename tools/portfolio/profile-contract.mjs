@@ -6,8 +6,10 @@ import { createHash } from 'node:crypto';
 const approvedBlockHashes = [
   'c18dbf280c7edc20ceee2d444625c27c2920fff67c3995a938540bfe407ac3d3', // work styles
   '0fc5203b44d78aeeb5593b4d98d8e1ed22008a26c0c66268b5c9eaf380ee2441', // previous overview bookmarks
-  'f1ec4cf83df0be793526712132361e7d15188b505befe44c07628528a73dc4b5', // navigation
-  '4b1c7e0037e611a63d7426c755ab429af50a0ab6ec979c3878159612a4ab57ac', // project details
+  '9b207ea6f925bb110585b26927857739295184e02801d6f4f16a51186dbadf11', // navigation
+  'faaa80b24a55d6e295f0859fda52df555ec33f3901b58cb4b21d071ceb431d0f', // project details
+  'd0fecc59a3205b51955e34bba59c23eaec42f5208806205481ce6a1b87e2ae46', // work history
+  '2ed7f0125ed01348983e91782a82eb0155b35c07bd22ada159c03956676f3e93', // technology stack
 ];
 
 export function stripPortfolioAdditions(html, { required = false } = {}) {
