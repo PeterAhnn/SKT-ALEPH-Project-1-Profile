@@ -514,6 +514,9 @@
 <body>
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
+<!-- PORTFOLIO ADDITION START -->
+  <div class="portfolio-bookmarks" aria-hidden="true"><span id="portfolio-overview"></span><span id="profile-top"></span><span id="profile-hero-title"></span></div>
+<!-- PORTFOLIO ADDITION END -->
   <header>
     <div class="container header-inner">
       <a class="logo" href="#top">AHN HYEONGSUB</a>
@@ -523,6 +526,10 @@
           <li><a href="#about">소개</a></li>
           <li><a href="#experience">경험</a></li>
           <li><a href="#values">가치관</a></li>
+<!-- PORTFOLIO ADDITION START -->
+          <li><a href="/career/">활동 기록·이력</a></li>
+          <li><a href="#works">작업물</a></li>
+<!-- PORTFOLIO ADDITION END -->
         </ul>
 
         <button
@@ -554,9 +561,6 @@
         </p>
 
         <div class="hero-actions">
-<!-- PORTFOLIO ADDITION START -->
-          <a class="button" href="/portfolio/">대표작 보기</a>
-<!-- PORTFOLIO ADDITION END -->
           <a class="button" href="#experience">경험 살펴보기</a>
           <a
             class="button secondary"
@@ -579,28 +583,6 @@
       </aside>
     </section>
 
-<!-- PORTFOLIO ADDITION START -->
-    <section class="container portfolio-preview" aria-labelledby="portfolio-preview-title" data-portfolio-preview>
-      <div class="portfolio-preview-heading">
-        <div><p class="eyebrow">SELECTED WORK</p><h2 id="portfolio-preview-title">대표 프로젝트</h2></div>
-        <a class="portfolio-preview-all" href="/portfolio/">전체 프로젝트 보기 <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="portfolio-preview-grid">
-        <a class="portfolio-preview-card" href="/portfolio/gappun.html">
-          <img src="/portfolio/media/gappun-cover.webp" alt="가뿐의 지도와 주변 화장실 검색 결과 화면" width="640" height="400" loading="lazy" />
-          <div><p class="portfolio-preview-kind">위치 기반 앱</p><h3>가뿐</h3><p>반경과 시설 조건으로 찾는 주변 화장실 안내</p><span>자세히 보기 →</span></div>
-        </a>
-        <a class="portfolio-preview-card" href="/portfolio/meal.html">
-          <img src="/portfolio/media/meal-cover.webp" alt="뭐 먹지?의 메뉴 추천과 주변 식당 화면" width="640" height="400" loading="lazy" />
-          <div><p class="portfolio-preview-kind">메뉴 추천 웹</p><h3>뭐 먹지?</h3><p>음식 선택에서 실제 메뉴·가격·출처 확인까지</p><span>자세히 보기 →</span></div>
-        </a>
-        <a class="portfolio-preview-card" href="/portfolio/studio.html">
-          <img src="/portfolio/media/studio-cover.webp" alt="짤·카드 스튜디오의 이미지 편집 화면" width="640" height="400" loading="lazy" />
-          <div><p class="portfolio-preview-kind">브라우저 편집 도구</p><h3>짤·카드 스튜디오</h3><p>사진과 한글 문구를 채널별 이미지로 제작</p><span>자세히 보기 →</span></div>
-        </a>
-      </div>
-    </section>
-<!-- PORTFOLIO ADDITION END -->
     <section class="container" id="about" aria-labelledby="about-title">
       <div class="section-heading">
         <h2 id="about-title">제가 좋아하는 것</h2>
@@ -747,6 +729,49 @@
         </p>
       </div>
     </section>
+<!-- PORTFOLIO ADDITION START -->
+    <section class="container portfolio-preview" id="works" aria-labelledby="works-title">
+      <div class="portfolio-preview-heading">
+        <h2 id="works-title">앱·웹 작업물</h2>
+        <a class="portfolio-preview-all" href="/portfolio/portfolio.pdf">포트폴리오 PDF 보기</a>
+      </div>
+      <div class="portfolio-preview-grid">
+        <a class="portfolio-preview-card" href="/portfolio/gappun.html" aria-label="가뿐 상세보기">
+          <img src="/portfolio/media/gappun-cover.webp" alt="가뿐의 지도와 주변 시설 목록" width="600" height="375" loading="lazy" />
+          <div><p class="portfolio-preview-kind">위치 기반 앱</p><h3>가뿐</h3><p>반경과 시설 조건으로 주변 화장실을 찾는 지도</p><span>상세보기 →</span></div>
+        </a>
+        <a class="portfolio-preview-card" href="/portfolio/meal.html" aria-label="뭐 먹지? 상세보기">
+          <img src="/portfolio/media/meal-cover.webp" alt="대구를 선택한 뒤 뜨는 음식 추천 화면" width="600" height="375" loading="lazy" />
+          <div><p class="portfolio-preview-kind">메뉴 추천 웹</p><h3>뭐 먹지?</h3><p>추천받은 음식에서 근처 식당의 메뉴·가격까지</p><span>상세보기 →</span></div>
+        </a>
+        <a class="portfolio-preview-card" href="/portfolio/studio.html" aria-label="짤·카드 스튜디오 상세보기">
+          <img src="/portfolio/media/studio-cover.webp" alt="사진과 문구를 입력하는 스튜디오 편집 화면" width="600" height="375" loading="lazy" />
+          <div><p class="portfolio-preview-kind">이미지 편집 웹</p><h3>짤·카드 스튜디오</h3><p>사진과 한글 문구로 만드는 정사각·세로·스토리 카드</p><span>상세보기 →</span></div>
+        </a>
+      </div>
+      <div class="portfolio-related" id="other-work">
+        <h3 id="other-title">팀 프로젝트와 개인 작업</h3>
+        <div class="portfolio-related-grid">
+        <a class="portfolio-preview-card" href="/portfolio/bibi.html" aria-label="BIBI 상세보기">
+          <img src="/portfolio/media/gallery-2ffb01ab9d.webp" alt="BIBI의 인테리어 커뮤니티 화면" width="600" height="375" loading="lazy" />
+          <div><p class="portfolio-preview-kind">팀 웹 서비스 · 백엔드</p><h3>BIBI</h3><p>꿀팁 게시판의 작성자 정보와 답글을 연결한 작업</p><span>상세보기 →</span></div>
+        </a>
+        <a class="portfolio-preview-card" href="/portfolio/dashboard.html" aria-label="오늘의 대구 상세보기">
+          <img src="/portfolio/media/gallery-e82bf08cbe.webp" alt="오늘의 대구의 기온과 날씨 카드" width="600" height="375" loading="lazy" />
+          <div><p class="portfolio-preview-kind">공공데이터 대시보드</p><h3>오늘의 대구</h3><p>동네별 날씨와 자료가 마지막으로 갱신된 시각</p><span>상세보기 →</span></div>
+        </a>
+        <a class="portfolio-preview-card" href="/portfolio/diary.html" aria-label="플랜두씨 다이어리 2 상세보기">
+          <img src="/portfolio/media/gallery-57a74f17a6.webp" alt="플랜두씨 다이어리 2의 모바일 화면" width="600" height="375" loading="lazy" />
+          <div><p class="portfolio-preview-kind">다이어리 웹</p><h3>플랜두씨 다이어리 2</h3><p>하루의 계획·실행·회고와 이전 버전 기록 이관</p><span>상세보기 →</span></div>
+        </a>
+        <a class="portfolio-preview-card" href="/portfolio/blog.html" aria-label="AHS’s Blog 상세보기">
+          <img src="/portfolio/media/gallery-fa9a6263ff.webp" alt="AHS’s Blog의 카테고리와 캐러셀" width="600" height="375" loading="lazy" />
+          <div><p class="portfolio-preview-kind">개인 홈페이지</p><h3>AHS’s Blog</h3><p>관심사를 네 가지 주제로 나눈 첫 반응형 블로그</p><span>상세보기 →</span></div>
+        </a>
+        </div>
+      </div>
+    </section>
+<!-- PORTFOLIO ADDITION END -->
 <!-- T08 ADDITION START -->
     <section class="container private-space" id="private-space" aria-labelledby="private-title">
       <span class="private-label">패스키로 잠근 공간</span>

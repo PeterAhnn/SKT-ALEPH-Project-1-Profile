@@ -1,5 +1,10 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/api/:path*", "destination": "/api/index" }]
+  "rewrites": [{ "source": "/api/:path*", "destination": "/api/index" }],
+  "redirects": [
+    { "source": "/portfolio", "destination": "/", "permanent": true },
+    { "source": "/portfolio/", "destination": "/", "permanent": true },
+    { "source": "/portfolio/index.html", "destination": "/", "permanent": true }
+  ]
 }

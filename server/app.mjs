@@ -45,7 +45,6 @@ export function createApp({ store, origin = process.env.T08_ORIGIN || 'http://lo
     ['/assets/private.mjs', ['assets/private.mjs', 'text/javascript; charset=utf-8']],
     ['/assets/webauthn.js', ['node_modules/@simplewebauthn/browser/dist/bundle/index.umd.min.js', 'text/javascript; charset=utf-8']],
     ['/assets/portfolio-preview.css', ['assets/portfolio-preview.css', 'text/css; charset=utf-8']],
-    ['/portfolio/', ['portfolio/index.html', 'text/html; charset=utf-8']],
     ...portfolioPublicFiles.map(([file, type]) => ['/portfolio/' + file, ['portfolio/' + file, type]]),
     ['/career/', ['career/index.html', 'text/html; charset=utf-8']],
     ['/career/apps/login-policy/', ['career/apps/login-policy/index.html', 'text/html; charset=utf-8']],
@@ -78,8 +77,10 @@ export function createApp({ store, origin = process.env.T08_ORIGIN || 'http://lo
       }
       if (authRoutes && await authRoutes({ req, res, path, config, store })) return;
       if (path.startsWith('/api/')) throw httpError(404, '요청한 기능을 찾을 수 없습니다.');
-      if (path === '/portfolio' && ['GET', 'HEAD'].includes(req.method)) {
-        res.writeHead(308, { Location: '/portfolio/', 'Cache-Control': 'no-cache' });
+      if (['/portfolio', '/portfolio/', '/portfolio/index.html'].includes(path)) {
+        // Leave the fragment out of Location so browsers inherit legacy anchors
+        // such as #works and #other-work (RFC 9110 section 10.2.2).
+        res.writeHead(308, { Location: '/' + requestUrl.search, 'Cache-Control': 'no-cache' });
         return res.end();
       }
       if (path === '/career' && ['GET', 'HEAD'].includes(req.method)) {

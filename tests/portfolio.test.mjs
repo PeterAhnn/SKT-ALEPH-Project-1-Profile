@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { createServer, request as httpRequest } from 'node:http';
+import { Agent, createServer, request as httpRequest } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createApp } from '../server/app.mjs';
-import { stripPortfolioAdditions, portfolioAdditions } from '../tools/portfolio/profile-contract.mjs';
+import { stripPortfolioAdditions } from '../tools/portfolio/profile-contract.mjs';
 import { portfolioPublicFiles } from '../tools/portfolio/public-files.mjs';
 
 const normal = value => value.replace(/\r\n/gu, '\n');
@@ -20,13 +20,19 @@ test('Portfolio additions preserve the exact original public profile and reject 
   assert.equal(sha(baseline), '2a9efd3ac7e7ce294087180099339e1f13708b8a1783ad14be6bae0e70298a18');
   const restored = stripPortfolioAdditions(html, { required: true }).replace(/<!-- T08 ADDITION START -->[\s\S]*?<!-- T08 ADDITION END -->\n?/gu, '');
   assert.equal(restored, baseline);
-  assert.equal(portfolioAdditions.length, 3);
-  assert.match(html, /href="\/portfolio\/">대표작 보기<\/a>/u);
-  for (const id of ['gappun', 'meal', 'studio']) {
-    assert.match(html, new RegExp('href="/portfolio/' + id + '\\.html"'));
-    assert.ok(html.includes('/portfolio/media/' + id + '-cover.webp'));
+  const sections = ['top', 'about', 'experience', 'values', 'works', 'private-space'];
+  const positions = sections.map(id => html.indexOf('id="' + id + '"'));
+  assert.ok(positions.every((pos, i) => pos >= 0 && (!i || pos > positions[i - 1])));
+  const hero = html.split('id="top"')[1].split('</section>')[0];
+  assert.ok(hero.includes('href="#experience"') && !hero.includes('/portfolio/'));
+  assert.ok(html.includes('href="/career/"') && html.includes('href="#works"'));
+  for (const id of ['gappun', 'meal', 'studio', 'bibi', 'dashboard', 'diary', 'blog']) {
+    assert.ok(html.includes('href="/portfolio/' + id + '.html"'), id);
   }
-  assert.throws(() => stripPortfolioAdditions(html.replace('대표작 보기', 'unreviewed change'), { required: true }), /approved portfolio additions/u);
+  for (const id of ['portfolio-overview', 'profile-top', 'profile-hero-title', 'works-title', 'other-work', 'other-title']) {
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.throws(() => stripPortfolioAdditions(html.replace('앱·웹 작업물', 'unreviewed change'), { required: true }), /approved portfolio additions/u);
   assert.throws(() => stripPortfolioAdditions(html.replace('<!-- PORTFOLIO ADDITION END -->', ''), { required: true }), /unbalanced/u);
 });
 
@@ -49,6 +55,7 @@ async function appResponse(app, pathname, method = 'GET') {
 test('Reviewed portfolio files are byte-exact at the app boundary with MIME, HEAD and no DB access', async () => {
   const app = publicApp();
   for (const [file, mime] of portfolioPublicFiles) {
+    if (file === 'index.html') continue; // Legacy entry is an HTTP redirect.
     const response = await appResponse(app, '/portfolio/' + file);
     assert.equal(response.status, 200, file);
     assert.equal(response.headers['content-type'], mime, file);
@@ -57,20 +64,42 @@ test('Reviewed portfolio files are byte-exact at the app boundary with MIME, HEA
     assert.equal(head.status, 200, file);
     assert.equal(head.body.length, 0, file);
   }
-  const redirect = await appResponse(app, '/portfolio');
-  assert.equal(redirect.status, 308);
-  assert.equal(redirect.headers.location, '/portfolio/');
+});
+
+test('Legacy portfolio entries redirect to the root in Vercel and createApp without replacing fragments', async () => {
+  const app = publicApp();
+  const vercel = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  for (const path of ['/portfolio', '/portfolio/', '/portfolio/index.html']) {
+    assert.deepEqual(vercel.redirects.find(rule => rule.source === path), { source: path, destination: '/', permanent: true });
+    for (const method of ['GET', 'HEAD', 'POST']) {
+      const response = await appResponse(app, path + '?from=legacy', method);
+      assert.equal(response.status, 308, method + ' ' + path);
+      assert.equal(response.headers.location, '/?from=legacy');
+      // A fragment-free Location lets the browser inherit #works,
+      // #other-work or #profile-top from the bookmarked source URL.
+      assert.ok(!response.headers.location.includes('#'));
+      assert.equal(response.body.length, 0);
+    }
+  }
+  const fallback = await readFile(new URL('../portfolio/index.html', import.meta.url), 'utf8');
+  assert.match(fallback, /<link rel="canonical" href="\/">/u);
+  for (const fragment of ['works', 'other-work', 'profile-top']) assert.ok(fallback.includes('href="/#' + fragment + '"'));
+  assert.ok(!fallback.includes('id="portfolio-overview"'));
 });
 
 async function start(t) {
   const server = createServer(publicApp());
+  const agent = new Agent({ keepAlive: true, maxSockets: 1 });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  t.after(() => new Promise(resolve => { server.close(resolve); server.closeIdleConnections(); }));
-  return 'http://127.0.0.1:' + server.address().port;
+  t.after(() => {
+    agent.destroy();
+    return new Promise(resolve => { server.close(resolve); server.closeIdleConnections(); });
+  });
+  return { origin: 'http://127.0.0.1:' + server.address().port, agent };
 }
-async function http(origin, pathname, method = 'GET') {
+async function http(origin, pathname, method = 'GET', agent) {
   return new Promise((resolve, reject) => {
-    const req = httpRequest(origin + pathname, { method, agent: false, headers: { Connection: 'close' } }, res => {
+    const req = httpRequest(origin + pathname, { method, agent }, res => {
       const chunks = [];
       res.on('data', chunk => chunks.push(chunk));
       res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
@@ -80,26 +109,38 @@ async function http(origin, pathname, method = 'GET') {
   });
 }
 
-test('Local HTTP gallery routes, assets, links and MIME work while private paths and writes stay blocked', async t => {
-  const origin = await start(t);
+test('Local HTTP portfolio redirects, details, assets and MIME work while private paths and writes stay blocked', async t => {
+  const { origin, agent } = await start(t);
+  const localHttp = (path, method = 'GET') => http(origin, path, method, agent);
   for (const [file, mime] of portfolioPublicFiles) {
-    const head = await http(origin, '/portfolio/' + file, 'HEAD');
+    if (file === 'index.html') continue; // Legacy entry is an HTTP redirect.
+    const head = await localHttp('/portfolio/' + file, 'HEAD');
     assert.equal(head.status, 200, file);
     assert.equal(head.headers['content-type'], mime, file);
     assert.equal(head.body.length, 0, file);
   }
-  const redirect = await http(origin, '/portfolio');
-  assert.equal(redirect.status, 308);
-  assert.equal(redirect.headers.location, '/portfolio/');
-  for (const route of ['/', '/portfolio/', ...['gappun', 'meal', 'studio', 'bibi', 'dashboard', 'diary', 'blog'].map(id => '/portfolio/' + id + '.html')]) {
-    assert.equal((await http(origin, route)).status, 200, route);
+  for (const path of ['/portfolio', '/portfolio/', '/portfolio/index.html']) {
+    for (const method of ['GET', 'HEAD']) {
+      const redirect = await localHttp(path + '?from=legacy', method);
+      assert.equal(redirect.status, 308, method + ' ' + path);
+      assert.equal(redirect.headers.location, '/?from=legacy');
+      assert.equal(redirect.body.length, 0);
+    }
+  }
+  for (const route of ['/', ...['gappun', 'meal', 'studio', 'bibi', 'dashboard', 'diary', 'blog'].map(id => '/portfolio/' + id + '.html')]) {
+    assert.equal((await localHttp(route)).status, 200, route);
     // Resolve links against the application-owned source document.
-    const sourceFile = route === '/' ? '../index.html' : '../portfolio/' + (route === '/portfolio/' ? 'index.html' : route.split('/').pop());
+    const sourceFile = route === '/' ? '../index.html' : '../portfolio/' + route.split('/').pop();
     const html = await readFile(new URL(sourceFile, import.meta.url), 'utf8');
+    if (route !== '/') {
+      const listLinks = [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>[^<]*프로젝트 목록/gu)];
+      assert.equal(listLinks.length, 2, route);
+      for (const link of listLinks) assert.equal(link[1], '/#works', route);
+    }
     for (const match of html.matchAll(/(?:href|src)="([^"]+)"/gu)) {
       const link = new URL(match[1], origin + route);
       if (link.origin !== origin) continue;
-      assert.equal((await http(origin, link.pathname + link.search, 'HEAD')).status, 200, route + ' -> ' + link.pathname);
+      assert.equal((await localHttp(link.pathname + link.search, 'HEAD')).status, 200, route + ' -> ' + link.pathname);
     }
   }
   for (const route of [
@@ -108,7 +149,7 @@ test('Local HTTP gallery routes, assets, links and MIME work while private paths
     '/portfolio/media/../../.env', '/portfolio/%2e%2e/server/app.mjs',
     '/portfolio/media/%2f..%2f.env', '/portfolio/case.css/anything',
     '/portfolio/capture-current-report.json', '/portfolio/verification/report.json',
-  ]) assert.equal((await http(origin, route)).status, 404, route);
-  assert.equal((await http(origin, '/portfolio/portfolio.pdf', 'POST')).status, 404);
+  ]) assert.equal((await localHttp(route)).status, 404, route);
+  assert.equal((await localHttp('/portfolio/portfolio.pdf', 'POST')).status, 404);
 });
 

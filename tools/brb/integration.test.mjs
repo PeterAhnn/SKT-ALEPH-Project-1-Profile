@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createApp, tokenHash } from '../../server/app.mjs';
@@ -106,4 +107,17 @@ test('T08 패스키 경로·교차 출처 거부와 BR-A 자료 HTTP 응답을 �
   assert.equal(redirect.headers.get('location'), '/career/');
   const expected = await readFile(new URL('../../career/data.json', import.meta.url), 'utf8');
   assert.equal(await fetch(`${origin}/career/data.json`).then(response => response.text()), expected);
+});
+
+test('이력 페이지는 두 보안 대표작 뒤에 앱·웹 목록 링크만 추가한다', async () => {
+  const html = (await readFile(new URL('../../career/index.html', import.meta.url), 'utf8')).replace(/\r\n/gu, '\n');
+  const addition = "        <p class=\"work-links\"><a class=\"text-link\" href=\"/#works\">앱·웹 작업 7개 보기 <span aria-hidden=\"true\">↗</span></a></p>\n";
+  assert.equal(html.split(addition).length - 1, 1, '앱·웹 목록 링크는 한 번만 표시합니다.');
+  const work = html.match(/<section class="section" id="work"[\s\S]*?<\/section>/u)?.[0];
+  assert.ok(work, '기존 대표작 영역이 있습니다.');
+  assert.equal((work.match(/<article class="work-card"/gu) ?? []).length, 2, '기존 두 보안 대표작을 유지합니다.');
+  assert.match(work, /href="\.\/paper\.html"/u);
+  assert.match(work, /href="\.\/apps\/login-policy\/"/u);
+  assert.ok(work.indexOf(addition.trim()) > work.lastIndexOf('</article>'), '목록 링크는 두 대표작 다음에 표시합니다.');
+  assert.equal(createHash('sha256').update(html.replace(addition, '')).digest('hex'), '311485145eb6e7f24a65003fe0c7b795b44a0b1fd5e397bf9ef1eb530994fb26', '목록 링크 이외의 이력 원문을 보존합니다.');
 });
