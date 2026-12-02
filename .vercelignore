@@ -65,6 +65,8 @@
 !portfolio/studio.html
 !portfolio/media
 /portfolio/media/*
+!portfolio/media/skills-defense.webp
+!portfolio/media/tech-icons.svg
 !portfolio/media/archive-diary.webp
 !portfolio/media/archive-game.webp
 !portfolio/media/archive-policy.webp

@@ -9,7 +9,7 @@ const approvedBlockHashes = [
   '9b207ea6f925bb110585b26927857739295184e02801d6f4f16a51186dbadf11', // navigation
   'faaa80b24a55d6e295f0859fda52df555ec33f3901b58cb4b21d071ceb431d0f', // project details
   'd0fecc59a3205b51955e34bba59c23eaec42f5208806205481ce6a1b87e2ae46', // work history
-  '2ed7f0125ed01348983e91782a82eb0155b35c07bd22ada159c03956676f3e93', // technology stack
+  '78c65bcecd4a83d7829c5aea85ea126d87c531eba0dcb26b76c58a2ed22145ff', // technology stack
 ];
 
 export function stripPortfolioAdditions(html, { required = false } = {}) {

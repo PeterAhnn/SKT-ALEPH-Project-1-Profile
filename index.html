@@ -1059,45 +1059,267 @@
     <section class="container work-skills" id="skills" aria-labelledby="skills-title">
       <div class="section-heading">
         <h2 id="skills-title">기술 스택</h2>
-        <p>프로젝트에서 어떤 일에 썼는지 함께 적었습니다.</p>
       </div>
-      <dl class="skill-list">
-        <div id="stack-frontend">
-          <dt>웹 화면·모바일</dt>
-          <dd class="skill-names">HTML · CSS · JavaScript · React · TypeScript · Vite · Bootstrap · Capacitor</dd>
-          <dd>지도 앱과 추천 서비스에는 React·TypeScript를, AHS’s Blog에는 Bootstrap을 사용했습니다. 가뿐은 Capacitor로 모바일 앱 환경을 연결했습니다. <a href="/portfolio/gappun.html">작업 보기</a></dd>
-        </div>
-        <div id="stack-visual">
-          <dt>지도·그래픽·공공데이터</dt>
-          <dd class="skill-names">Leaflet · Canvas 2D · 기상청 API · 에어코리아 API</dd>
-          <dd>Leaflet으로 시설·식당 위치를 표시하고, 카드 편집기와 게임은 Canvas로 그렸습니다. 오늘의 대구에서는 날씨·대기질 API 응답을 지역별 카드에 연결했습니다. <a href="/portfolio/dashboard.html">작업 보기</a></dd>
-        </div>
-        <div id="stack-server">
-          <dt>서버·인증</dt>
-          <dd class="skill-names">Java · Spring Boot · JPA · Node.js · WebAuthn · SimpleWebAuthn · crypto.scrypt</dd>
-          <dd>BIBI 댓글은 Java·Spring Boot·JPA로 다뤘습니다. 다이어리는 계정별 서버 세션을, 소개 사이트는 WebAuthn 패스키 등록과 로그인을 사용했습니다. <a href="#t08">작업 보기</a></dd>
-        </div>
-        <div id="stack-stores">
-          <dt>데이터 저장·이관</dt>
-          <dd class="skill-names">MySQL · SQLite · PostgreSQL · Supabase · IndexedDB · localStorage</dd>
-          <dd>팀 게시판은 MySQL, 다이어리는 SQLite와 PostgreSQL을 사용했습니다. 스튜디오는 사진과 템플릿을 IndexedDB에, 첫 웹사이트는 테마 선택을 localStorage에 저장합니다. <a href="/portfolio/diary.html">작업 보기</a></dd>
-        </div>
-        <div id="stack-ops">
-          <dt>배포·협업</dt>
-          <dd class="skill-names">Git · GitHub · GitHub Pages · Vercel · Firebase Hosting · Codex · Gradle · Dockerfile · GitHub Actions</dd>
-          <dd>BIBI 수정은 GitHub PR로 합쳤습니다. Vercel과 GitHub Pages로 웹 작업을, Firebase Hosting으로 블로그를 배포했습니다. Java 실습에는 Gradle·Dockerfile·GitHub Actions 설정을 남겼고 ALEPH에서는 Codex와 개발했습니다. <a href="/portfolio/bibi.html">작업 보기</a></dd>
-        </div>
-        <div id="stack-checks">
-          <dt>검증·재현</dt>
-          <dd class="skill-names">Python · Node.js 테스트 · CSV · JSON · SHA-256 · Markdown</dd>
-          <dd>로그인 정책 연구는 Python으로 조건별 수치를 집계하고 파일 해시로 재실행 결과를 대조했습니다. 인수인계 실험과 기록 갱신 도구에는 고정 검사와 재현 절차를 두었습니다. <a href="/career/paper.html">작업 보기</a></dd>
-        </div>
-        <div id="stack-sec">
-          <dt>보안·시스템 실습</dt>
-          <dd class="skill-names">웹 방화벽(WAF) · 가상머신 · Windows · PowerShell · 합성 XDR 경보</dd>
-          <dd>SI Bank에서는 웹 서버·WAF 경계를 확인했습니다. BYTE BACK의 PC 화면은 Windows·PowerShell 환경의 제공 수집기와 연결했고, XDR은 교육용 합성 경보를 대상으로 검증했습니다. <a href="#xdr-1">작업 보기</a></dd>
-        </div>
-      </dl>
+      <nav class="skill-jumps" aria-label="기술 분야 바로가기">
+        <a href="#stack-visual">지도·생활</a>
+        <a href="#stack-frontend">웹·모바일 화면</a>
+        <a href="#stack-server">서버·인증</a>
+        <a href="#stack-stores">데이터 저장</a>
+        <a href="#stack-ops">배포·협업</a>
+        <a href="#stack-checks">검증·재현</a>
+        <a href="#stack-sec">보안 실습</a>
+      </nav>
+      <div class="skill-grid">
+        <article class="skill-card skill-feature" id="stack-visual" aria-labelledby="skill-title-visual">
+          <div class="skill-card-top">
+            <h3 id="skill-title-visual">지도·생활 서비스</h3>
+            <ul class="skill-tags" aria-label="대표 기술">
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-react"></use></svg>React</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-typescript"></use></svg>TypeScript</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-leaflet"></use></svg>Leaflet</li>
+              <li>Capacitor</li>
+            </ul>
+          </div>
+          <div class="skill-cases">
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/gappun-1.webp" alt="서울시청 주변 화장실 핀과 시설 목록, 지도 위 검색창" width="1280" height="800" loading="lazy" decoding="async"></div>
+                <figcaption>PC 개발 검증 화면</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="/portfolio/gappun.html">가뿐<span aria-hidden="true"> ↗</span></a></h4>
+                <p>지도를 더 넓게 쓰려고 검색창을 위에 띄우자고 제안했습니다. 핀을 누르면 목록에서도 같은 화장실이 선택됩니다.</p>
+              </div>
+            </div>
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/meal-3.webp" alt="인도가는길 지점의 탄두리 치킨 가격과 자료 날짜, 가격 출처" width="360" height="337" loading="lazy" decoding="async"></div>
+                <figcaption>공개 데모 · 식당별 가격</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="/portfolio/meal.html">뭐 먹지?<span aria-hidden="true"> ↗</span></a></h4>
+                <p>추천받은 음식을 어디서 얼마에 먹을 수 있는지 보여주는 웹 앱입니다. 식당을 열면 메뉴와 가격, 그 가격을 확인한 날짜가 함께 나옵니다.</p>
+              </div>
+            </div>
+          </div>
+          <details class="skill-info">
+            <summary>지도 필터와 메뉴 가격은 어떻게 확인했나</summary>
+            <div class="skill-info-body">
+              <p>가뿐은 React·TypeScript와 Leaflet을 쓰고, Capacitor로 모바일 앱과 연결했습니다. 공개 데모에서 서울시청과 ‘장애인용 칸’ 조건을 그대로 두고 반경만 바꾸자 300m에서는 8곳, 500m에서는 26곳이 표시됐습니다.</p>
+              <p>뭐 먹지?는 React·TypeScript·Vite로 구성한 웹 앱입니다. 저장소를 만들고 Codex로 개발하면서 추천·검색 오류 점검을 요청했습니다. 12월 1일 검증에서 전국 한 지점 이상 실제 메뉴와 일치한 음식은 242종에서 258종으로 늘었습니다.</p>
+            </div>
+          </details>
+        </article>
+        <article class="skill-card" id="stack-frontend" aria-labelledby="skill-title-frontend">
+          <div class="skill-card-top">
+            <h3 id="skill-title-frontend">웹·모바일 화면과 이미지 편집</h3>
+            <ul class="skill-tags" aria-label="대표 기술">
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-javascript"></use></svg>JavaScript</li>
+              <li>Canvas 2D</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-html5"></use></svg>HTML</li>
+              <li>CSS</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-bootstrap"></use></svg>Bootstrap</li>
+            </ul>
+          </div>
+          <div class="skill-cases">
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/studio-1.webp" alt="사진과 문구를 넣고 완성할 카드를 미리 보는 스튜디오 편집 화면" width="1199" height="1050" loading="lazy" decoding="async"></div>
+                <figcaption>모바일 입력과 카드 미리보기</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="/portfolio/studio.html">짤·카드 스튜디오<span aria-hidden="true"> ↗</span></a></h4>
+                <p>휴대폰에서 사진과 문구를 먼저 넣도록 입력 순서를 정했습니다. 정사각·세로·스토리용 이미지를 직접 열어 글자 배치와 잘린 곳을 확인했습니다.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-work-links" aria-label="관련 작업">
+            <li><a href="#t02">DEV SURVIVOR</a></li>
+            <li><a href="/portfolio/dashboard.html">오늘의 대구</a></li>
+            <li><a href="/portfolio/blog.html">AHS’s Blog</a></li>
+          </ul>
+          <details class="skill-info">
+            <summary>편집기·게임·날씨 화면에서 정한 것</summary>
+            <div class="skill-info-body">
+              <p>스튜디오에서는 한글 무료 글꼴과 배포 방식을 골랐습니다. AI가 편집 기능을 구현하고 PNG 픽셀을 대조했고, 저는 제출 이미지 세 장을 확인했습니다. DEV SURVIVOR에서는 세 스테이지의 주제와 순서, 캐릭터 외형을 정했습니다.</p>
+              <p>오늘의 대구는 제가 공공 API 이용을 신청하고 날씨·대기질 카드를 어떻게 나눌지 정한 작업입니다. 기상청·에어코리아 응답이 늦으면 마지막 정상값과 그 시각을 보여줍니다. AHS’s Blog는 HTML·CSS와 Bootstrap 예제를 제 주제에 맞게 바꿔 작은 화면에서 메뉴와 카드가 세로로 이어지게 했습니다.</p>
+            </div>
+          </details>
+        </article>
+        <article class="skill-card" id="stack-server" aria-labelledby="skill-title-server">
+          <div class="skill-card-top">
+            <h3 id="skill-title-server">서버·인증</h3>
+            <ul class="skill-tags" aria-label="대표 기술">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>JPA</li>
+              <li>WebAuthn</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-nodejs"></use></svg>Node.js</li>
+            </ul>
+          </div>
+          <div class="skill-cases">
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/bibi-1.webp" alt="BIBI 인테리어 커뮤니티의 팀 서비스 홈" width="800" height="450" loading="lazy" decoding="async"></div>
+                <figcaption>팀 서비스 홈</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="/portfolio/bibi.html">BIBI 꿀팁 게시판<span aria-hidden="true"> ↗</span></a></h4>
+                <p>댓글을 누가 언제 썼는지 보이도록 서버 응답을 고쳤습니다. 글 전체를 열 때와 댓글 하나를 불러올 때 모두 작성자와 시간이 함께 오게 했습니다.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-work-links" aria-label="관련 작업">
+            <li><a href="#t08">패스키 로그인</a></li>
+            <li><a href="/portfolio/diary.html">플랜두씨 다이어리 2</a></li>
+            <li><a href="https://github.com/codestates-seb/seb45_main_027/pull/235">BIBI 수정 코드 · PR #235</a></li>
+          </ul>
+          <details class="skill-info">
+            <summary>댓글 응답과 계정 인증을 고친 과정</summary>
+            <div class="skill-info-body">
+              <p>BIBI에서는 글·회원·댓글 정보를 응답으로 묶을 때 빠진 항목을 채웠습니다. 작성자의 닉네임과 사진, 작성·수정 시각을 연결한 변경이 팀 코드에 반영됐습니다.</p>
+              <p>소개 사이트의 패스키 등록·로그인은 WebAuthn과 SimpleWebAuthn으로 AI가 구현했습니다. 저는 키 두 개를 직접 등록하고 하나를 지운 뒤 남은 키로 다시 로그인해 봤습니다. 다이어리는 Node.js의 crypto.scrypt와 서버 세션으로 계정별 기록을 구분합니다.</p>
+            </div>
+          </details>
+        </article>
+        <article class="skill-card" id="stack-stores" aria-labelledby="skill-title-stores">
+          <div class="skill-card-top">
+            <h3 id="skill-title-stores">데이터 저장·이관</h3>
+            <ul class="skill-tags" aria-label="대표 기술">
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-sqlite"></use></svg>SQLite</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-postgresql"></use></svg>PostgreSQL</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-supabase"></use></svg>Supabase</li>
+              <li>IndexedDB</li>
+            </ul>
+          </div>
+          <div class="skill-cases">
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/diary-2.webp" alt="합성 자료로 채운 다이어리 2의 계정별 하루 계획과 변경 이력" width="1280" height="820" loading="lazy" decoding="async"></div>
+                <figcaption>다이어리 2 · 합성 자료로 본 계획 화면</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="/portfolio/diary.html">플랜두씨 다이어리 1 → 2<span aria-hidden="true"> ↗</span></a></h4>
+                <p>로그인을 도입한 뒤에도 예전 계획을 이어 쓰려고 두 버전의 DB를 합치는 방식을 골랐습니다. 이관 전후 일곱 표의 건수와 데이터 해시를 대조했습니다.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-work-links" aria-label="관련 작업">
+            <li><a href="#t06">다이어리 1의 기록</a></li>
+            <li><a href="/portfolio/studio.html">스튜디오의 사진·템플릿</a></li>
+          </ul>
+          <details class="skill-info">
+            <summary>계정 기록과 브라우저 저장을 나눈 방식</summary>
+            <div class="skill-info-body">
+              <p>다이어리는 로컬에서 계정별 SQLite 파일을 쓰고, 배포 환경에서는 PostgreSQL에 연결하도록 구성했습니다. 5일 동안 관찰할 지표로 ‘하루에 완료한 할 일 수’를 정해 화면의 합계와 직접 센 결과를 맞춰 봤습니다.</p>
+              <p>팀 게시판 BIBI는 MySQL을 사용했습니다. 브라우저에 저장할 때는 스튜디오의 사진과 템플릿에 IndexedDB를, 첫 소개 사이트의 테마 선택에는 localStorage를 썼습니다.</p>
+            </div>
+          </details>
+        </article>
+        <article class="skill-card" id="stack-ops" aria-labelledby="skill-title-ops">
+          <div class="skill-card-top">
+            <h3 id="skill-title-ops">배포·협업</h3>
+            <ul class="skill-tags" aria-label="대표 기술">
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-git"></use></svg>Git</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-github"></use></svg>GitHub</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-firebase"></use></svg>Firebase Hosting</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-vercel"></use></svg>Vercel</li>
+            </ul>
+          </div>
+          <div class="skill-cases">
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/blog-1.webp" alt="관심사별 메뉴와 큰 캐러셀, 최신 글 카드를 배치한 AHS’s Blog 화면" width="1440" height="1041" loading="lazy" decoding="async"></div>
+                <figcaption>2022년 반응형 홈페이지</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="/portfolio/blog.html">AHS’s Blog<span aria-hidden="true"> ↗</span></a></h4>
+                <p>스마트폰·웨어러블·컴퓨터·개발을 메뉴와 본문 카드에 함께 배치했습니다. 경북 SW아카데미에서 홈페이지 소스와 Firebase Hosting 주소를 제출했습니다.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-work-links" aria-label="관련 작업">
+            <li><a href="https://github.com/codestates-seb/seb45_pre_034/pull/122">팀 댓글 API · PR #122</a></li>
+            <li><a href="#lab-rest">Java 빌드·배포 설정</a></li>
+          </ul>
+          <details class="skill-info">
+            <summary>개인 사이트 배포와 팀 코드 병합</summary>
+            <div class="skill-info-body">
+              <p>웹 작업은 Firebase Hosting, GitHub Pages, Vercel에 배포했습니다. 코드스테이츠 팀 과제에서는 질문·답변 댓글 API와 인테리어 게시판의 댓글 수정 코드를 각각 PR로 올려 팀 코드에 합쳤습니다.</p>
+              <p>Java 실습에는 Gradle 빌드 설정과 Dockerfile, GitHub Actions 워크플로를 남겼습니다. ALEPH에서는 Codex와 개발한 과정에서 제가 정한 요구와 확인한 결과를 제출 기록에 담았습니다.</p>
+            </div>
+          </details>
+        </article>
+        <article class="skill-card" id="stack-checks" aria-labelledby="skill-title-checks">
+          <div class="skill-card-top">
+            <h3 id="skill-title-checks">검증·재현</h3>
+            <ul class="skill-tags" aria-label="대표 기술">
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-python"></use></svg>Python</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-nodejs"></use></svg>Node.js</li>
+              <li>JSON</li>
+              <li>SHA-256</li>
+            </ul>
+          </div>
+          <div class="skill-cases">
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/archive-policy.webp" alt="동일한 조건에서 로그인 제한 정책별 결과를 나란히 보여주는 비교 앱" width="900" height="419" loading="lazy" decoding="async"></div>
+                <figcaption>비교 조건과 결과</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="/career/apps/login-policy/">로그인 정책 비교 앱<span aria-hidden="true"> ↗</span></a></h4>
+                <p>합성 로그인 요청 24,000건을 28가지 조건으로 비교한 실험을 웹으로 옮겼습니다. 동료가 설명 없이 조건을 고르고 결과를 저장하는 과정까지 지켜봤습니다.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-work-links" aria-label="관련 작업">
+            <li><a href="/career/paper.html">로그인 정책 논문</a></li>
+            <li><a href="#t05">편집기 인수인계 실험</a></li>
+          </ul>
+          <details class="skill-info">
+            <summary>실험 수치와 재실행 결과를 맞춰 본 방법</summary>
+            <div class="skill-info-body">
+              <p>논문 주제를 고르고 AI와 실험한 뒤 결과를 보고 결론을 정했습니다. Python으로 조건별 CSV·JSON 집계를 만들고 파일 해시로 재실행 결과를 대조했습니다.</p>
+              <p>스튜디오 인수인계 실험에서는 새 대화와 폴더로 옮겨 템플릿 검색을 이어갔습니다. Markdown에 남긴 기록을 따라 검색 결과, 빈 결과, 검색어 지우기가 작동하는지 확인했습니다. 다른 웹 과제에서는 Node.js 테스트로 기존 동작을 점검했습니다.</p>
+            </div>
+          </details>
+        </article>
+        <article class="skill-card" id="stack-sec" aria-labelledby="skill-title-sec">
+          <div class="skill-card-top">
+            <h3 id="skill-title-sec">보안·시스템 실습</h3>
+            <ul class="skill-tags" aria-label="대표 기술">
+              <li>웹 방화벽(WAF)</li>
+              <li>Windows</li>
+              <li><svg aria-hidden="true" focusable="false" width="18" height="18"><use href="/portfolio/media/tech-icons.svg#icon-powershell"></use></svg>PowerShell</li>
+              <li>XDR</li>
+            </ul>
+          </div>
+          <div class="skill-cases">
+            <div class="skill-case">
+              <figure>
+                <div class="skill-screen"><img src="/portfolio/media/skills-defense.webp" alt="나라찬 PC 관제 화면 상단의 연결 상태와 수동 조회 버튼" width="970" height="235" loading="lazy" decoding="async"></div>
+                <figcaption>공개 제출 화면 · PC 관제</figcaption>
+              </figure>
+              <div class="skill-case-text">
+                <h4><a class="skill-project" href="#def-pc">나라찬 PC 관제 대시보드<span aria-hidden="true"> ↗</span></a></h4>
+                <p>수집기가 읽은 PC 상태에 시각·단위·출처를 붙여 보는 화면입니다. 세 화면을 직접 따라가며 수동으로 조회한 기록이 서로 맞는지 확인했습니다.</p>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-work-links" aria-label="관련 작업">
+            <li><a href="#def-1">BYTE BACK 방어전</a></li>
+            <li><a href="#xdr-1">모의 XDR 경보 6종</a></li>
+            <li><a href="#lab-sibank">SI Bank 웹 방화벽</a></li>
+          </ul>
+          <details class="skill-info">
+            <summary>관제 화면과 방화벽에서 확인한 결과</summary>
+            <div class="skill-info-body">
+              <p>BYTE BACK 방어전에서는 자료실 접근부터 관제 화면까지 22단계를 진행했습니다. 13~22단계 제출본은 공식 검토를 통과했고, PC 관제 확장판은 제출 당시 강사 확인을 기다리던 버전입니다. XDR 실습에서는 합성 경보 6종과 정상 샘플을 분류했습니다. 마지막 로컬 검사에서 정상 샘플 차단은 0건이었습니다.</p>
+              <p>SI Bank에서는 웹 서버와 웹 방화벽을 맡았습니다. 격리 환경에서 정상 요청 4건의 통과와 정책 차단 3건, 관리 연결 차단 2건을 확인했습니다. ALEPH 과정에서는 가상머신 환경으로도 실습했습니다.</p>
+            </div>
+          </details>
+        </article>
+      </div>
     </section>
 <!-- PORTFOLIO ADDITION END -->
 <!-- T08 ADDITION START -->

@@ -39,6 +39,59 @@ test('Portfolio additions preserve the exact original public profile and reject 
   assert.throws(() => stripPortfolioAdditions(html.replace('<!-- PORTFOLIO ADDITION END -->', ''), { required: true }), /unbalanced/u);
 });
 
+test('Technology cards keep visible project cases, stable anchors and native closed disclosures', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const section = html.match(/<section\b[^>]*\bid="skills"[^>]*>([\s\S]*?)<\/section>/u)?.[1];
+  assert.ok(section, 'Technology section is present in the source HTML.');
+  const cards = [...section.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/gu)];
+  const hasClass = (attributes, name) => (attributes.match(/\bclass="([^"]*)"/u)?.[1] || '').split(/\s+/u).includes(name);
+  const mainCases = {
+    'stack-visual': ['/portfolio/gappun.html', '/portfolio/meal.html'],
+    'stack-frontend': ['/portfolio/studio.html'],
+    'stack-server': ['/portfolio/bibi.html'],
+    'stack-stores': ['/portfolio/diary.html'],
+    'stack-ops': ['/portfolio/blog.html'],
+    'stack-checks': ['/career/apps/login-policy/'],
+    'stack-sec': ['#def-pc'],
+  };
+  assert.equal(cards.length, 7);
+  assert.deepEqual(cards.map(([, attrs]) => attrs.match(/\bid="([^"]+)"/u)?.[1]).sort(), Object.keys(mainCases).sort());
+  assert.ok(hasClass(cards[0][1], 'skill-feature') && cards[0][1].includes('id="stack-visual"'));
+  assert.equal(cards.filter(([, attrs]) => hasClass(attrs, 'skill-feature')).length, 1);
+  assert.throws(() => stripPortfolioAdditions(html.replace('id="skills"', 'id="skills" data-unreviewed="true"'), { required: true }), /approved portfolio additions/u);
+  const summaries = new Set();
+  for (const [, attrs, body] of cards) {
+    const id = attrs.match(/\bid="([^"]+)"/u)[1];
+    assert.ok(hasClass(attrs, 'skill-card'), id);
+    assert.match(body, /<h3\b/u, id + ' has a category heading.');
+    const infos = [...body.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/gu)];
+    assert.equal(infos.length, 1, id);
+    assert.ok(hasClass(infos[0][1], 'skill-info') && !/\bopen(?:\s|=|$)/u.test(infos[0][1]), id);
+    const summary = infos[0][2].match(/^\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/u)?.[1];
+    assert.ok(summary?.replace(/<[^>]*>/gu, '').trim(), id);
+    assert.ok(!/<(?:a|button|input|select|textarea)\b/u.test(summary), id + ' summary contains no nested control.');
+    const summaryText = summary.replace(/<[^>]*>/gu, '').trim();
+    assert.ok(!summaries.has(summaryText), 'Disclosure names identify their category.');
+    summaries.add(summaryText);
+    const visible = body.replace(infos[0][0], '');
+    assert.match(visible, /\bclass="[^"]*\bskill-tags\b[^"]*"/u, id + ' keeps technologies outside the disclosure.');
+    const cases = [...visible.matchAll(/<div\b([^>]*)>/gu)].filter(([, a]) => hasClass(a, 'skill-case'));
+    const figures = [...visible.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/gu)];
+    assert.ok(cases.length >= 1, id + ' keeps a visible project case.');
+    assert.equal(figures.length, cases.length, id + ' pairs every case with a figure.');
+    for (const [, figure] of figures) assert.match(figure, /<img\b[^>]*\bsrc="\/portfolio\/media\/[^"]+"[^>]*>/u, id);
+    const links = [...visible.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gu)].filter(([, a]) => hasClass(a, 'skill-project'));
+    assert.deepEqual(links.map(([, a]) => a.match(/\bhref="([^"]+)"/u)?.[1]), mainCases[id], id);
+    for (const [, , label] of links) assert.ok(label.replace(/<[^>]*>/gu, '').trim(), id + ' names its project before expansion.');
+    for (const [, target] of body.matchAll(/\bhref="#([^"]+)"/gu)) assert.ok(html.includes('id="' + target + '"'), id + ' -> #' + target);
+    if (id === 'stack-visual') {
+      assert.equal(cases.length, 2);
+      for (const source of ['gappun-1.webp', 'meal-3.webp']) assert.ok(visible.includes('src="/portfolio/media/' + source + '"'), source);
+    }
+    if (id === 'stack-sec') assert.ok(body.includes('href="#xdr-1"'), 'Related XDR work remains linked.');
+  }
+});
+
 // Check exact static bytes at the application boundary independently of transport.
 async function appResponse(app, pathname, method = 'GET') {
   const result = { status: 0, headers: {}, body: Buffer.alloc(0) };

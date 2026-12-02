@@ -37,6 +37,14 @@ export const portfolioPublicFiles = [
     "text/css; charset=utf-8"
   ],
   [
+    "media/skills-defense.webp",
+    "image/webp"
+  ],
+  [
+    "media/tech-icons.svg",
+    "image/svg+xml; charset=utf-8"
+  ],
+  [
     "portfolio.pdf",
     "application/pdf"
   ],
