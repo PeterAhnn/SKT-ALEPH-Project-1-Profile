@@ -1,0 +1,38 @@
+/* Portfolio case studies */
+.case-page{--case-ink:#152439;--case-blue:#2454ca;--case-muted:#51657a;--case-line:#d6e0ec;color:var(--case-ink);background:#f7f8fa;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.7;word-break:keep-all;min-height:100vh}
+.case-page *{box-sizing:border-box}
+.case-page a{color:var(--case-blue);text-underline-offset:.22em}
+.case-page a:focus-visible,.case-page button:focus-visible{outline:3px solid #c25400;outline-offset:4px}
+.case-shell{width:min(1040px,calc(100% - 56px));margin:auto}
+.case-bar{border-bottom:1px solid var(--case-line);background:white}
+.case-bar .case-shell{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0}
+.case-bar b,.case-bar a{font-size:.9rem;font-weight:740;text-decoration:none}
+.case-overline{margin:0 0 .7rem;color:var(--case-blue);font-size:.8rem;font-weight:770}
+.case-heading{padding:clamp(38px,6vw,80px) 0 25px}
+.case-page h1{color:var(--case-ink);font-size:clamp(2.2rem,5.6vw,4.9rem);letter-spacing:-.065em;line-height:1.06;margin:0 0 20px}
+.case-lead{max-width:740px;margin:0;font-size:clamp(1.1rem,1.7vw,1.4rem);line-height:1.6}
+.case-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.case-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:white;border:1px solid var(--case-line);border-radius:9px;font-weight:680;font-size:.91rem;text-decoration:none}
+.case-links a:first-child{background:var(--case-blue);border-color:var(--case-blue);color:#fff}
+.case-meta{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:22px 0;margin:0;border-block:1px solid var(--case-line)}
+.case-meta dt{color:var(--case-muted);font-size:.8rem;font-weight:750;margin-bottom:.28rem}.case-meta dd{margin:0;font-size:.99rem}
+.case-sections{padding-bottom:1rem}
+.case-step{display:grid;grid-template-columns:minmax(200px,.78fr) minmax(0,1.55fr);gap:clamp(24px,4vw,64px);padding:clamp(34px,5vw,62px) 0;align-items:center;border-bottom:1px solid var(--case-line)}
+.case-step h2{font-size:clamp(1.35rem,2.35vw,2.05rem);letter-spacing:-.05em;line-height:1.3;margin:0 0 12px}
+.case-step p{color:#33495e;margin:0;font-size:1rem;line-height:1.9}
+.case-step figure{margin:0;min-width:0}
+.case-step img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain;background:#e8edf2;border:1px solid var(--case-line);border-radius:12px}
+.case-step .portrait img{max-height:550px;padding:12px}
+.case-step figcaption{font-size:.82rem;color:var(--case-muted);margin:8px 0 0}
+.case-step.no-image{display:block;max-width:830px}
+.case-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:20px 0 55px}
+.case-foot a{font-weight:690;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.case-page :focus{scroll-margin:1rem}
+@media(max-width:720px){.case-shell{width:calc(100% - 36px)}.case-step,.case-meta{grid-template-columns:1fr}.case-step{gap:16px;padding:34px 0}.case-meta{gap:14px}.case-heading{padding-top:35px}.case-step .portrait img{max-height:470px}.case-bar b,.case-bar a{font-size:.84rem}}
+@media(prefers-color-scheme:dark){.case-page{--case-ink:#f1f5fc;--case-muted:#bdcadd;--case-line:#314054;--case-blue:#92b3ff;background:#141b26}.case-bar,.case-links a{background:#1c2635}.case-links a:first-child{color:#101e39}.case-step p{color:#d4deea}.case-step img{background:#1f2b3c}}
+@media print{.case-bar,.case-links,.case-foot{display:none}.case-page{background:#fff;color:#111}.case-step{break-inside:avoid}.case-step img{max-height:280px}}
+
+
+.case-first .case-step{padding-top:12px;border-bottom:0}
+@media(max-width:720px){.case-first .case-step{padding-top:0}.case-first .case-step figure{grid-row:1}.case-heading{padding-bottom:20px}}
+.pf-download{max-width:1120px;margin:0 auto;padding:16px 24px 32px}.pf-download a{display:inline-block;font-weight:700;color:#244fc2;text-underline-offset:4px}.case-step p+p{margin-top:.8rem}.case-page{overflow-wrap:anywhere}.case-links:empty{display:none}@media(prefers-color-scheme:dark){.pf-download a{color:#8aabff}}.portfolio-pdf{font-weight:700;text-decoration:underline;text-underline-offset:.22em;color:inherit}

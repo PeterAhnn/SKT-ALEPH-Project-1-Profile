@@ -6,6 +6,7 @@ import { createApp, tokenHash } from '../../server/app.mjs';
 import { emptyState, LocalStore } from '../../server/store.mjs';
 import { authRoutes } from '../../server/auth.mjs';
 import { careerPublicFiles } from '../bra/public-files.mjs';
+import { stripPortfolioAdditions } from '../portfolio/profile-contract.mjs';
 
 // 실제 .env·DB를 읽지 않는다. HTTP 증거를 기존 verification 파일에 쓰지 않는다.
 async function setup(t, { state = emptyState(), routes, store } = {}) {
@@ -76,7 +77,7 @@ test('T01 공개 원문과 T08 비로그인 차단·서버 세션 기준 자료 
   const { origin } = await setup(t, { state });
   const baseline = await readFile(new URL('../../contracts/profile-baseline.html', import.meta.url), 'utf8');
   const publicHtml = await fetch(origin).then(response => response.text());
-  const restored = publicHtml.replace(/<!-- T08 ADDITION START -->[\s\S]*?<!-- T08 ADDITION END -->\r?\n?/gu, '');
+  const restored = stripPortfolioAdditions(publicHtml, { required: true }).replace(/<!-- T08 ADDITION START -->[\s\S]*?<!-- T08 ADDITION END -->\r?\n?/gu, '');
   assert.equal(restored.replace(/\r\n/gu, '\n'), baseline.replace(/\r\n/gu, '\n'));
   assert.ok(!publicHtml.includes(marker));
   assert.deepEqual(await fetch(`${origin}/api/session`).then(response => response.json()), { authenticated: false });

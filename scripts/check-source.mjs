@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { stripPortfolioAdditions } from '../tools/portfolio/profile-contract.mjs';
 
 const baseline = await readFile('contracts/profile-baseline.html', 'utf8');
 assert.equal(createHash('sha256').update(baseline.replace(/\r\n/g, '\n')).digest('hex'), '2a9efd3ac7e7ce294087180099339e1f13708b8a1783ad14be6bae0e70298a18', '과제 1 기준 파일이 변경되었습니다.');
 const current = await readFile('index.html', 'utf8');
-const restored = current.replace(/<!-- T08 ADDITION START -->[\s\S]*?<!-- T08 ADDITION END -->\r?\n?/g, '');
+const restored = stripPortfolioAdditions(current, { required: true }).replace(/<!-- T08 ADDITION START -->[\s\S]*?<!-- T08 ADDITION END -->\r?\n?/g, '');
 assert.ok(restored.replace(/\r\n/g, '\n') === baseline.replace(/\r\n/g, '\n'), '기존 공개 소개 내용이 변경되었습니다.');
 assert.ok(!/type\s*=\s*["']password["']/i.test(current), '비밀번호 입력란이 있습니다.');
 console.log('기존 공개 소개 원문 보존 및 비밀번호 입력란 부재 확인 완료');
