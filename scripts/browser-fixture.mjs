@@ -5,6 +5,15 @@ import { createApp } from '../server/app.mjs';
 import { authRoutes } from '../server/auth.mjs';
 import { LocalStore } from '../server/store.mjs';
 
+// Follow the same disclosure control as a person before using the private form.
+export async function openPrivateSpace(page) {
+  const disclosure = page.locator('section#private-space > details.private-disclosure');
+  if (await disclosure.count() === 0) return;
+  if (await disclosure.getAttribute('open') === null) {
+    await disclosure.locator('summary#private-title').click();
+  }
+}
+
 export async function fixture() {
   const store = new LocalStore();
   let handler;
@@ -27,6 +36,7 @@ export async function fixture() {
     return { status: response.status(), body: data };
   };
   await page.goto(base);
+  await openPrivateSpace(page);
   const register = async (name = 'virtual-a', credentialName = '가상 인증기 A') => {
     await page.locator('#account-name').fill(name);
     await page.locator('#credential-name').fill(credentialName);
@@ -42,6 +52,7 @@ export async function fixture() {
     const response = await post('/api/logout', {});
     assert.equal(response.status, 200);
     await page.reload();
+    await openPrivateSpace(page);
     await page.locator('#login-passkey').waitFor();
   };
   return { store, server, base, browser, context, page, cdp, authenticatorId, addAuthenticator, records, post, register, logout, async close() { await browser.close(); await new Promise(resolve => server.close(resolve)); } };

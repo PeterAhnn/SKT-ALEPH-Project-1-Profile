@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { openPrivateSpace } from './browser-fixture.mjs';
 import { createServer } from 'node:http';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -27,6 +28,7 @@ try {
     records.push({ request: { method: request.method(), path: new URL(request.url()).pathname, cookie: '[가림]', body: request.postDataJSON() }, response: { status: response.status(), body: await response.json() } });
   });
   await page.goto(base);
+  await openPrivateSpace(page);
   await page.locator('#account-name').fill('virtual-a');
   await page.locator('#credential-name').fill('가상 인증기 A');
   const registered = page.waitForResponse(response => response.url().endsWith('/register/verify'));
@@ -56,6 +58,7 @@ try {
   const cancelContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const cancelPage = await cancelContext.newPage();
   await cancelPage.goto(base);
+  await openPrivateSpace(cancelPage);
   await cancelPage.evaluate(() => { window.SimpleWebAuthnBrowser.startRegistration = async () => { throw new DOMException('시험용 등록 취소', 'NotAllowedError'); }; });
   await cancelPage.locator('#account-name').fill('virtual-cancel');
   await cancelPage.locator('#credential-name').fill('취소할 가상 인증기');

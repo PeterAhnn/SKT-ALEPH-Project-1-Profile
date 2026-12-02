@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fixture, kind } from './browser-fixture.mjs';
+import { fixture, kind, openPrivateSpace } from './browser-fixture.mjs';
 
 const f = await fixture();
 try {
@@ -15,6 +15,7 @@ try {
   await cdpB.send('WebAuthn.enable');
   await cdpB.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
   await pageB.goto(f.base);
+  await openPrivateSpace(pageB);
   await pageB.locator('#account-name').fill('virtual-b');
   await pageB.locator('#credential-name').fill('다른 계정의 가상 인증기');
   const registered = pageB.waitForResponse(response => response.url().endsWith('/register/verify'));
@@ -50,9 +51,11 @@ try {
   assert.deepEqual(after, before);
   await mkdir('verification/card5', { recursive: true });
   await f.page.reload();
+  await openPrivateSpace(f.page);
   await f.page.locator('#private-content article').nth(2).waitFor();
   await f.page.locator('#private-space').screenshot({ path: 'verification/card5/account-a.png' });
   await pageB.reload();
+  await openPrivateSpace(pageB);
   await pageB.locator('#private-content article').nth(2).waitFor();
   await pageB.locator('#private-space').screenshot({ path: 'verification/card5/account-b.png' });
   await f.page.getByText('과제 확인 기록 보관', { exact: true }).click();

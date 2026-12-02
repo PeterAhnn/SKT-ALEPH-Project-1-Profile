@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { openPrivateSpace } from './browser-fixture.mjs';
 import { createHash, randomBytes } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -79,6 +80,7 @@ async function actor(label) {
   });
   page.on('dialog', dialog => dialog.accept());
   await page.goto(origin, { waitUntil: 'networkidle' });
+  await openPrivateSpace(page);
   return person;
 }
 
@@ -115,6 +117,7 @@ async function logout(person, label) {
   const response = await api(person, 'POST', '/api/logout', {}, label);
   assert.equal(response.status, 200);
   await person.page.reload({ waitUntil: 'networkidle' });
+  await openPrivateSpace(person.page);
   assert.equal(await person.page.locator('#private-content').isVisible(), false);
 }
 
@@ -238,6 +241,7 @@ try {
   checks.isolation = { accounts: [accountA, accountB], countsBefore: { a: ownA.body.items.length, b: ownB.body.items.length }, countsAfter: { a: afterA.body.items.length, b: afterB.body.items.length }, aToB: 403, bToA: 403, queryTamperingReturnsOwnData: true };
   for (const person of [a, b]) {
     await person.page.reload({ waitUntil: 'networkidle' });
+    await openPrivateSpace(person.page);
     await person.page.locator('#private-content article').nth(2).waitFor();
     await person.page.locator('#private-space').screenshot({ path: join(output, person === a ? 'account-a.png' : 'account-b.png') });
   }
@@ -252,6 +256,7 @@ try {
 
   await login(a, names.a, '삭제 시험 전 A 예비 패스키 로그인');
   await a.page.reload({ waitUntil: 'networkidle' });
+  await openPrivateSpace(a.page);
   await a.page.locator('#passkey-list li').nth(1).waitFor();
   const removedFirst = await removeByUI(a, keyNames.first, 1);
   await logout(a, '첫 패스키 삭제 뒤 로그아웃');
@@ -265,6 +270,7 @@ try {
   deviceA1 = undefined; deviceA2 = undefined;
   await login(a, names.a, '남은 예비 패스키 로그인');
   await a.page.reload({ waitUntil: 'networkidle' });
+  await openPrivateSpace(a.page);
   await a.page.locator('#private-content article').nth(2).waitFor();
   await a.page.locator('#private-space').screenshot({ path: join(output, 'remaining-passkey-login.png') });
   const finalSession = (await a.context.cookies()).find(cookie => cookie.name === '__Host-t08-session');

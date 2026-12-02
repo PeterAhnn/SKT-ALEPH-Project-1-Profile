@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { openPrivateSpace } from './browser-fixture.mjs';
 import { createServer } from 'node:http';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -17,6 +18,7 @@ try {
   const page = await context.newPage();
   const base = `http://localhost:${server.address().port}`;
   await page.goto(base);
+  await openPrivateSpace(page);
   await page.locator('#private-status').getByText('잠겨 있습니다.', { exact: false }).waitFor();
   assert.equal(await page.locator('#private-content').isVisible(), false);
   await mkdir('verification/card1', { recursive: true });
@@ -24,6 +26,7 @@ try {
   await page.locator('#private-space').screenshot({ path: 'verification/card1/locked.png' });
   await context.addCookies([{ name: 't08-session', value: 'synthetic-browser-session', url: base, httpOnly: true, sameSite: 'Strict' }]);
   await page.reload();
+  await openPrivateSpace(page);
   await page.locator('#private-content article').nth(2).waitFor();
   assert.equal(await page.locator('#private-content article').count(), 3);
   await page.locator('#private-space').screenshot({ path: 'verification/card1/synthetic-unlocked.png' });
