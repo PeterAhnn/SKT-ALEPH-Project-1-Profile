@@ -8,7 +8,7 @@
 - `/portfolio`, `/portfolio/`, `/portfolio/index.html`: 홈으로 영구 이동하며 기존 해시 링크도 유지합니다.
 - `/portfolio/gappun.html`, `meal.html`, `studio.html`, `bibi.html`, `dashboard.html`, `diary.html`, `blog.html`: 프로젝트별 역할·실제 화면·결과를 설명하는 상세입니다.
 - `/career/`: 기존 활동 기록·이력입니다. 작업 영역의 한 줄 링크로 홈의 `/#works`에 연결합니다.
-- `/portfolio/portfolio.pdf`: 공개 PDF입니다. 이번 웹 편집에서는 기존 PDF 바이트를 유지합니다.
+- `/portfolio/portfolio.pdf`: 공개 PDF입니다. 웹 기술 카드의 사진·도구·적용 사례와 함께 관리하며, 갱신할 때 최종 PDF의 쪽수·SHA-256을 배포 파일과 대조합니다.
 
 ## 실제 편집 소스
 
